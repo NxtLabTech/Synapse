@@ -1,7 +1,7 @@
-import git
 import os
 import shutil
 import stat
+import subprocess
 
 class GitManager:
     def __init__(self, remote_repo_url, cloning_path):
@@ -29,7 +29,10 @@ class GitManager:
         try:
             print(f"Cloning repository from {self.remote_repo_url}...")
             # Added a timeout check or depth=1 if you want faster indexing later
-            git.Repo.clone_from(self.remote_repo_url, self.cloning_path)
+            subprocess.run(
+                ["git", "clone", self.remote_repo_url, self.cloning_path],
+                check=True,
+            )
             print("Successfully cloned the repository.")
             return True
         except Exception as e:

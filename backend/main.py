@@ -1,7 +1,7 @@
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException  # type: ignore[reportMissingImports]
 from pydantic import BaseModel
 from app.cloner import gitmanager
-from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.cors import CORSMiddleware  # type: ignore[reportMissingImports]
 
 app = FastAPI()
 
