@@ -1,6 +1,6 @@
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-from app.cloner import gitmanager
+from app.cloner import GitManager
 from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI()
@@ -13,6 +13,11 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+@app.get("/health")
+async def health_check():
+    return {"status": "ok"}
+
 # 1. Define what the request body should look like
 class RepoRequest(BaseModel):
     url: str
@@ -21,7 +26,7 @@ class RepoRequest(BaseModel):
 @app.post("/clone")
 async def clone_repository(request: RepoRequest):
     path = "./cloned_repo"
-    repo_cloner = gitmanager(request.url, path)
+    repo_cloner = GitManager(request.url, path)
     
     is_repo_cloned = repo_cloner.clone_repo()
     
