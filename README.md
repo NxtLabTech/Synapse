@@ -80,6 +80,20 @@ The backend will be available at `http://localhost:8000` and the frontend at `ht
 
 ## API
 
+### `GET /health`
+
+Checks whether the backend is running.
+
+No request body is required.
+
+Success response (`200 OK`):
+
+```json
+{
+  "status": "ok"
+}
+```
+
 ### `POST /clone`
 
 Request body:
